@@ -1,0 +1,10 @@
+#ifndef COMBATE_H
+#define COMBATE_H
+
+#include "personagem.h"
+
+int calcular_dano(int ataque, int defesa);
+int resultado_ataque(int d20);
+int aplicar_dano(Personagem *p, int dano);
+
+#endif

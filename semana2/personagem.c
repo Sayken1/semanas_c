@@ -1,6 +1,7 @@
 #include <string.h>
 #include "personagem.h"
 
+/* monta um personagem que comeca com a vida cheia */
 static Personagem montar(char *nome, int vida, int ataque, int defesa, int pocoes) {
     Personagem p;
     strcpy(p.nome, nome);
@@ -24,3 +25,13 @@ Personagem criar_heroi(char classe) {
     return invalido();
 }
 
+Personagem criar_inimigo(int nivel) {
+    if (nivel < 1 || nivel > 10) return invalido();
+
+    int vida = 20 + 10 * nivel;
+    int ataque = 4 + 2 * nivel;
+
+    if (nivel <= 3) return montar("Goblin", vida, ataque, nivel, 0);
+    if (nivel <= 6) return montar("Orc", vida, ataque, nivel, 0);
+    return montar("Dragao", vida, ataque, nivel, 0);
+}
