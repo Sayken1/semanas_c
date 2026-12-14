@@ -23,3 +23,17 @@ int aplicar_dano(Personagem *p, int dano) {
 
     return p->vida == 0;
 }
+
+int dano_do_turno(Personagem atacante, Personagem defensor, int d20) {
+    int resultado = resultado_ataque(d20);
+    if (resultado == -1) return -1;
+
+    if (resultado == 0) return 0;
+
+    int dano = calcular_dano(atacante.ataque, defensor.defesa);
+    if (dano == -1) return -1;
+
+    if (resultado == 2) dano *= 2;
+
+    return aplicar_dano(&defensor, dano);
+}

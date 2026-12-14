@@ -9,45 +9,58 @@
 
 int main() {
 
-    verifica_int(calcular_dano(14, 1), 13, "dano comum"); // VALIDO
-    verifica_int(calcular_dano(20, 7), 13, "dano comum 2"); // VALIDO
-    verifica_int(calcular_dano(10, 10), 1, "ataque igual a defesa"); // BORDA
-    verifica_int(calcular_dano(5, 8), 1, "defesa maior que ataque"); // VALIDO
-    verifica_int(calcular_dano(11, 10), 1, "diferenca de 1"); // BORDA
-    verifica_int(calcular_dano(14, 0), 14, "defesa zero"); // BORDA
-    verifica_int(calcular_dano(0, 5), -1, "ataque zero"); // INVALIDO
-    verifica_int(calcular_dano(-3, 5), -1, "ataque negativo"); // INVALIDO
-    verifica_int(calcular_dano(10, -1), -1, "defesa negativa"); // INVALIDO
+    verifica_int(calcular_dano(14, 1), 13, "(14,1)dano comum"); // VALIDO
+    verifica_int(calcular_dano(20, 7), 13, "(20,7)dano comum 2"); // VALIDO
+    verifica_int(calcular_dano(10, 10), 1, "(10,10)ataque igual a defesa"); // BORDA
+    verifica_int(calcular_dano(5, 8), 1, "(5,8)defesa maior que ataque"); // VALIDO
+    verifica_int(calcular_dano(11, 10), 1, "(11,10)diferenca de 1"); // BORDA
+    verifica_int(calcular_dano(14, 0), 14, "(14,0)defesa zero"); // BORDA
+    verifica_int(calcular_dano(0, 5), -1, "(0,5)ataque zero"); // INVALIDO
+    verifica_int(calcular_dano(-3, 5), -1, "(-3,5)ataque negativo"); // INVALIDO
+    verifica_int(calcular_dano(10, -1), -1, "(10,-1)defesa negativa"); // INVALIDO
 
-    verifica_int(resultado_ataque(5), 0, "d20 5: errou"); // VALIDO
-    verifica_int(resultado_ataque(15), 1, "d20 15: acertou"); // VALIDO
-    verifica_int(resultado_ataque(1), 0, "borda 1"); // BORDA
-    verifica_int(resultado_ataque(10), 0, "borda 10"); // BORDA
-    verifica_int(resultado_ataque(11), 1, "borda 11"); // BORDA
-    verifica_int(resultado_ataque(19), 1, "borda 19"); // BORDA
-    verifica_int(resultado_ataque(20), 2, "borda 20: critico"); // BORDA
-    verifica_int(resultado_ataque(0), -1, "d20 0: invalido"); // INVALIDO
-    verifica_int(resultado_ataque(21), -1, "d20 21: invalido"); // INVALIDO
-    verifica_int(resultado_ataque(-4), -1, "d20 negativo"); // INVALIDO
+    verifica_int(resultado_ataque(5), 0, "(5)d20 5: errou"); // VALIDO
+    verifica_int(resultado_ataque(15), 1, "(15)d20 15: acertou"); // VALIDO
+    verifica_int(resultado_ataque(1), 0, "(1)d20 1: errou"); // BORDA
+    verifica_int(resultado_ataque(10), 0, "(10)d20 10: errou"); // BORDA
+    verifica_int(resultado_ataque(11), 1, "(11)d20 11: acertou"); // BORDA
+    verifica_int(resultado_ataque(19), 1, "(19)d20 19: acertou"); // BORDA
+    verifica_int(resultado_ataque(20), 2, "(20)d20 20: critico"); // BORDA
+    verifica_int(resultado_ataque(0), -1, "(0)d20 0: invalido"); // INVALIDO
+    verifica_int(resultado_ataque(21), -1, "(21)d20 21: invalido"); // INVALIDO
+    verifica_int(resultado_ataque(-4), -1, "(-4)d20 negativo"); // INVALIDO
 
     Personagem p = {"Teste", 30, 50, 10, 4, 2};
-    verifica_int(aplicar_dano(&p, 13), 0, "comum: continua de pe"); // VALIDO
-    verifica_int(p.vida, 17, "comum: vida 17"); // VALIDO
-    verifica_int(aplicar_dano(&p, 0), 0, "dano zero: de pe"); // BORDA
-    verifica_int(p.vida, 17, "dano zero: vida igual"); // BORDA
-    verifica_int(aplicar_dano(&p, -5), -1, "dano negativo"); // INVALIDO
-    verifica_int(p.vida, 17, "dano negativo: vida igual"); // INVALIDO
-    verifica_int(aplicar_dano(&p, 17), 1, "dano exato: caiu"); // BORDA
-    verifica_int(p.vida, 0, "dano exato: vida 0"); // BORDA
+    verifica_int(aplicar_dano(&p, 13), 0, "(13)dano comum: continua de pe"); // VALIDO
+    verifica_int(p.vida, 17, "(17)comum: vida 17"); // VALIDO
+    verifica_int(aplicar_dano(&p, 0), 0, "(0)dano zero: de pe"); // BORDA
+    verifica_int(p.vida, 17, "(17)dano zero: vida igual"); // BORDA
+    verifica_int(aplicar_dano(&p, -5), -1, "(-5)dano negativo"); // INVALIDO
+    verifica_int(p.vida, 17, "(17)dano negativo: vida igual"); // INVALIDO
+    verifica_int(aplicar_dano(&p, 17), 1, "(17)dano exato: caiu"); // BORDA
+    verifica_int(p.vida, 0, "(0)dano exato: vida 0"); // BORDA
 
     Personagem q = {"Teste", 5, 50, 10, 4, 2};
-    verifica_int(aplicar_dano(&q, 20), 1, "dano alem da vida: caiu"); // BORDA
-    verifica_int(q.vida, 0, "vida nao fica negativa"); // BORDA
-    verifica_str(q.nome, "Teste", "nome nao muda"); // VALIDO
-    verifica_int(q.vida_max, 50, "vida_max nao muda"); // VALIDO
-    verifica_int(q.ataque, 10, "ataque nao muda"); // VALIDO
-    verifica_int(q.defesa, 4, "defesa nao muda"); // VALIDO
-    verifica_int(q.pocoes, 2, "pocoes nao mudam"); // VALIDO
+    verifica_int(aplicar_dano(&q, 20), 1, "(20)dano alem da vida: caiu"); // BORDA
+    verifica_int(q.vida, 0, "(0)vida nao fica negativa"); // BORDA
+    verifica_str(q.nome, "Teste", "(Teste)nome nao muda"); // VALIDO
+    verifica_int(q.vida_max, 50, "(50)vida_max nao muda"); // VALIDO
+    verifica_int(q.ataque, 10, "(10)ataque nao muda"); // VALIDO
+    verifica_int(q.defesa, 4, "(4)defesa nao muda"); // VALIDO
+    verifica_int(q.pocoes, 2, "(2)pocoes nao mudam"); // VALIDO
+
+    Personagem atacante = {"Atacante", 100, 20, 5, 3, 1};
+    Personagem defensor = {"Defensor", 80, 15, 10, 2, 0};
+    verifica_int(dano_do_turno(atacante, defensor, 5), 0, "(5)d20 falhou"); // VALIDO
+    verifica_int(dano_do_turno(atacante, defensor, 15), 1, "(15)d20 normal"); // VALIDO
+    verifica_int(dano_do_turno(atacante, defensor, 20), 2, "(20)d20 critico"); // VALIDO
+    verifica_int(dano_do_turno(atacante, defensor, 0), -1, "(0)d20 invalido"); // INVALIDO
+    verifica_int(dano_do_turno(atacante, defensor, 21), -1, "(21)d20 invalido"); // INVALIDO
+    verifica_int(dano_do_turno(atacante, defensor, -1), -1, "(-1)d20 invalido"); // INVALIDO
+    verifica_int(dano_do_turno(atacante, defensor, 10), 0, "(10)d20 falhou na borda"); // BORDA
+    verifica_int(dano_do_turno(atacante, defensor, 11), 1, "(11)d20 normal na borda"); // BORDA
+    verifica_int(dano_do_turno(atacante, defensor, 19), 1, "(19)d20 normal na borda"); // BORDA
+    verifica_int(dano_do_turno(atacante, defensor, 1), 0, "(1)d20 falhou na borda"); // BORDA
 
     return resumo();
 }
