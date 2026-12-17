@@ -49,6 +49,7 @@ int main() {
     verifica_int(q.defesa, 4, "(4)defesa nao muda"); // VALIDO
     verifica_int(q.pocoes, 2, "(2)pocoes nao mudam"); // VALIDO
 
+    /* A2ex06 Testes de dano_do_turno */
     Personagem atacante = {"Atacante", 100, 20, 5, 3, 1};
     Personagem defensor = {"Defensor", 80, 15, 10, 2, 0};
     verifica_int(dano_do_turno(atacante, defensor, 5), 0, "(5)d20 falhou"); // VALIDO
