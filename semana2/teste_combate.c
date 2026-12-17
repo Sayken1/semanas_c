@@ -49,19 +49,27 @@ int main() {
     verifica_int(q.defesa, 4, "(4)defesa nao muda"); // VALIDO
     verifica_int(q.pocoes, 2, "(2)pocoes nao mudam"); // VALIDO
 
-    /* A2ex06 Testes de dano_do_turno */
-    Personagem atacante = {"Atacante", 100, 20, 5, 3, 1};
-    Personagem defensor = {"Defensor", 80, 15, 10, 2, 0};
-    verifica_int(dano_do_turno(atacante, defensor, 5), 0, "(5)d20 falhou"); // VALIDO
-    verifica_int(dano_do_turno(atacante, defensor, 15), 1, "(15)d20 normal"); // VALIDO
-    verifica_int(dano_do_turno(atacante, defensor, 20), 2, "(20)d20 critico"); // VALIDO
-    verifica_int(dano_do_turno(atacante, defensor, 0), -1, "(0)d20 invalido"); // INVALIDO
-    verifica_int(dano_do_turno(atacante, defensor, 21), -1, "(21)d20 invalido"); // INVALIDO
-    verifica_int(dano_do_turno(atacante, defensor, -1), -1, "(-1)d20 invalido"); // INVALIDO
-    verifica_int(dano_do_turno(atacante, defensor, 10), 0, "(10)d20 falhou na borda"); // BORDA
-    verifica_int(dano_do_turno(atacante, defensor, 11), 1, "(11)d20 normal na borda"); // BORDA
-    verifica_int(dano_do_turno(atacante, defensor, 19), 1, "(19)d20 normal na borda"); // BORDA
-    verifica_int(dano_do_turno(atacante, defensor, 1), 0, "(1)d20 falhou na borda"); // BORDA
+    /* A2ex06 - dano_do_turno: o esperado sai da regra (calcular_dano e resultado_ataque) */
+    Personagem guerreiro = criar_heroi('G');   /* ataque 14, defesa 8 */
+    Personagem goblin = criar_inimigo(1);      /* ataque 6, defesa 1, vida 30 */
+    Personagem mago = criar_heroi('M');        /* ataque 20, defesa 3 */
+    Personagem dragao = criar_inimigo(7);      /* ataque 18, defesa 7 */
+
+    verifica_int(dano_do_turno(guerreiro, goblin, 15), 13, "(15)guerreiro x goblin: acerta 14-1"); // VALIDO
+    verifica_int(dano_do_turno(guerreiro, goblin, 20), 26, "(20)guerreiro x goblin: critico dobra"); // VALIDO
+    verifica_int(dano_do_turno(guerreiro, goblin, 5), 0, "(5)dado errou: dano 0"); // VALIDO
+    verifica_int(dano_do_turno(mago, dragao, 12), 13, "(12)mago x dragao: 20-7"); // VALIDO
+    verifica_int(dano_do_turno(dragao, mago, 20), 30, "(20)dragao x mago: critico 2*(18-3)"); // VALIDO
+    verifica_int(dano_do_turno(goblin, guerreiro, 15), 1, "(15)dano minimo 1 (6 contra defesa 8)"); // BORDA
+    verifica_int(dano_do_turno(goblin, guerreiro, 20), 2, "(20)critico do dano minimo: 2*1"); // BORDA
+    verifica_int(dano_do_turno(guerreiro, goblin, 1), 0, "(1)borda: errou"); // BORDA
+    verifica_int(dano_do_turno(guerreiro, goblin, 10), 0, "(10)borda: errou"); // BORDA
+    verifica_int(dano_do_turno(guerreiro, goblin, 11), 13, "(11)borda: acertou"); // BORDA
+    verifica_int(dano_do_turno(guerreiro, goblin, 19), 13, "(19)borda: acertou sem critico"); // BORDA
+    verifica_int(dano_do_turno(guerreiro, goblin, 0), -1, "(0)dado invalido"); // INVALIDO
+    verifica_int(dano_do_turno(guerreiro, goblin, 21), -1, "(21)dado invalido"); // INVALIDO
+    verifica_int(dano_do_turno(guerreiro, goblin, -1), -1, "(-1)dado invalido"); // INVALIDO
+    verifica_int(goblin.vida, 30, "a funcao so calcula: vida do defensor nao muda"); // VALIDO
 
     return resumo();
 }
