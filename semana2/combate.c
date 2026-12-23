@@ -1,5 +1,7 @@
 #include "combate.h"
-
+static int d20_valido(int d20) {
+    return d20 >= 1 && d20 <= 20;
+}
 #define INVALIDO -1
 
 /* resultado do dado (ex04) */
@@ -62,4 +64,23 @@ int usar_pocao(Personagem *p, int d20) {
     p->vida = p->vida + d20 + 10;
     if (p->vida > p->vida_max) p->vida = p->vida_max;
     return 1;
+}
+/* ex08: A rodada */
+
+int rodada(Personagem *heroi, Personagem *inimigo, char acao, int d20_heroi, int d20_inimigo) {
+    if (acao != 'A' && acao != 'P') return -1;
+    if (resultado_ataque(d20_heroi) == -1 || resultado_ataque(d20_inimigo) == -1) return -1;
+
+    if (acao == 'A') {
+        int dano_heroi = dano_do_turno(*heroi, *inimigo, d20_heroi);
+        aplicar_dano(inimigo, dano_heroi);
+    } else {
+        if (usar_pocao(heroi, d20_heroi) == -1) return -1;
+    }
+
+    if (inimigo->vida == 0) return 1;
+
+    int dano_inimigo = dano_do_turno(*inimigo, *heroi, d20_inimigo);
+    if (aplicar_dano(heroi, dano_inimigo) == 1) return 0;
+    return 2;
 }
