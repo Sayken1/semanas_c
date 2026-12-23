@@ -7,5 +7,6 @@ int calcular_dano(int ataque, int defesa);
 int resultado_ataque(int d20);
 int aplicar_dano(Personagem *p, int dano);
 int dano_do_turno(Personagem atacante, Personagem defensor, int d20);
+int usar_pocao(Personagem *p, int d20);
 
 #endif
