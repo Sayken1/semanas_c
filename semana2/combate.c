@@ -52,3 +52,14 @@ int dano_do_turno(Personagem atacante, Personagem defensor, int d20) {
     if (golpe == CRITICO) dano = dano * MULTIPLICADOR_CRITICO;
     return dano;
 }
+
+/* ex07: bebe uma pocao */
+int usar_pocao(Personagem *p, int d20) {
+    if (p->vida <= 0 || d20 < 1 || d20 > 20) return -1;
+    if (p->pocoes <= 0) return 0;
+
+    p->pocoes = p->pocoes - 1;
+    p->vida = p->vida + d20 + 10;
+    if (p->vida > p->vida_max) p->vida = p->vida_max;
+    return 1;
+}
