@@ -12,4 +12,5 @@ int main(void) {
     printf("%s - nota %.1f\n", l.titulo, l.nota);
     printf("   Resenha: %s\n", l.resenha);
     return 0;
+    
 }
