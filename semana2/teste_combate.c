@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "combate.h"
 #include "testes.h"
 
@@ -6,6 +7,14 @@
  * BORDA    = valor no limite de uma regra
  * INVALIDO = entrada que a funcao deve rejeitar
  */
+
+/* cria um arquivo so para o teste (nunca o horda.txt do jogo) */
+static void escrever_arquivo(char *nome, char *conteudo) {
+    FILE *f = fopen(nome, "w");
+    if (f == NULL) return;
+    fputs(conteudo, f);
+    fclose(f);
+}
 
 int main() {
 
@@ -201,6 +210,55 @@ int main() {
     verifica_int(rodadas, 4, "luta 2: 80 de vida / 21 por golpe = 4 rodadas"); // VALIDO
     verifica_int(mgl.vida, 0, "luta 2: mago com 0"); // VALIDO
     verifica_int(dl.vida, 80, "luta 2: dragao 120 - 4 * 10 = 80"); // VALIDO
+
+    /* A2ex09 - carregar_horda: prepara, executa, confere, limpa */
+    int h1[10] = {0}, h2[10] = {0}, h3[10] = {0}, h4[10] = {0}, h5[10] = {0};
+    int h6[4] = {0, 0, 0, -99};                /* o -99 avisa se a funcao passar do max */
+    int h7[10] = {0}, h8[10] = {0}, h9[10] = {0};
+    int n;
+
+    escrever_arquivo("tmp_horda.txt", "1\n3\n5\n");
+    n = carregar_horda("tmp_horda.txt", h1, 10);
+    verifica_int(n, 3, "(1,3,5)carregou 3 niveis"); // VALIDO
+    verifica_int(h1[0], 1, "(1,3,5)primeiro nivel 1"); // VALIDO
+    verifica_int(h1[1], 3, "(1,3,5)segundo nivel 3"); // VALIDO
+    verifica_int(h1[2], 5, "(1,3,5)terceiro nivel 5"); // VALIDO
+
+    escrever_arquivo("tmp_horda.txt", "2\n0\n11\n4\n");
+    n = carregar_horda("tmp_horda.txt", h2, 10);
+    verifica_int(n, 2, "(2,0,11,4)pula os fora de 1 a 10"); // VALIDO
+    verifica_int(h2[0], 2, "(2,0,11,4)primeiro nivel 2"); // VALIDO
+    verifica_int(h2[1], 4, "(2,0,11,4)segundo nivel 4"); // VALIDO
+
+    escrever_arquivo("tmp_horda.txt", "1\n10\n");
+    n = carregar_horda("tmp_horda.txt", h3, 10);
+    verifica_int(n, 2, "(1,10)bordas 1 e 10 valem"); // BORDA
+    verifica_int(h3[1], 10, "(1,10)nivel 10 guardado"); // BORDA
+
+    escrever_arquivo("tmp_horda.txt", "0\n11\n-3\n");
+    verifica_int(carregar_horda("tmp_horda.txt", h4, 10), 0, "(0,11,-3)todos invalidos: 0"); // BORDA
+
+    escrever_arquivo("tmp_horda.txt", "");
+    verifica_int(carregar_horda("tmp_horda.txt", h5, 10), 0, "arquivo vazio: 0"); // BORDA
+
+    escrever_arquivo("tmp_horda.txt", "1\n2\n3\n4\n5\n");
+    n = carregar_horda("tmp_horda.txt", h6, 3);
+    verifica_int(n, 3, "(5 niveis, max 3)carrega so 3"); // BORDA
+    verifica_int(h6[2], 3, "(max 3)terceiro nivel 3"); // BORDA
+    verifica_int(h6[3], -99, "(max 3)nao passou do vetor"); // BORDA
+
+    escrever_arquivo("tmp_horda.txt", "0\n5\n6\n7\n");
+    n = carregar_horda("tmp_horda.txt", h7, 2);
+    verifica_int(n, 2, "(0,5,6,7 max 2)invalido nao conta no max"); // BORDA
+    verifica_int(h7[0], 5, "(max 2)primeiro nivel 5"); // BORDA
+    verifica_int(h7[1], 6, "(max 2)segundo nivel 6"); // BORDA
+
+    escrever_arquivo("tmp_horda.txt", "1\n2\n");
+    verifica_int(carregar_horda("tmp_horda.txt", h8, 0), 0, "(max 0)nao carrega nada"); // BORDA
+
+    verifica_int(carregar_horda("nao_existe.txt", h9, 10), -1, "arquivo que nao existe: -1"); // INVALIDO
+
+    remove("tmp_horda.txt");
 
     return resumo();
 }
