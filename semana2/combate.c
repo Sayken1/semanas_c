@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "combate.h"
 
 #define INVALIDO -1
@@ -27,9 +28,21 @@
 #define LUTA_CONTINUA 2
 #define CAIU 1   /* aplicar_dano devolve 1 quando a vida chega a 0 */
 
+/* niveis de sala (ex09) */
+#define NIVEL_MINIMO 1
+#define NIVEL_MAXIMO 10
+
+/* dado (ex10) */
+#define PRIMEIRA_FACE 1
+
 /* 1 se o dado esta entre 1 e 20 */
 static int d20_valido(int d20) {
     return d20 >= D20_MINIMO && d20 <= D20_MAXIMO;
+}
+
+/* 1 se o nivel da sala esta entre 1 e 10 */
+static int nivel_valido(int nivel) {
+    return nivel >= NIVEL_MINIMO && nivel <= NIVEL_MAXIMO;
 }
 
 /* ex03: quanto um golpe tira de vida */
@@ -107,20 +120,27 @@ int rodada(Personagem *heroi, Personagem *inimigo, char acao, int d20_heroi, int
     return LUTA_CONTINUA;
 }
 
-/* ex09: le um nivel por linha, pula os fora de 1 a 10, no maximo max */
+/* ex09: le um nivel por linha e guarda no vetor, no maximo max.
+   Devolve quantos guardou, ou -1 se o arquivo nao abriu. */
 int carregar_horda(char *arquivo, int niveis[], int max) {
     FILE *f = fopen(arquivo, "r");
-    if (f == NULL) return -1;
+    if (f == NULL) return INVALIDO;
 
-    int n = 0;
+    int carregados = 0;
     int nivel;
-    while (n < max && fscanf(f, "%d", &nivel) == 1) {
-        if (nivel >= 1 && nivel <= 10) {
-            niveis[n] = nivel;
-            n++;
+    while (carregados < max && fscanf(f, "%d", &nivel) == 1) {
+        if (nivel_valido(nivel)) {
+            niveis[carregados] = nivel;
+            carregados++;
         }
     }
 
     fclose(f);
-    return n;
+    return carregados;
+}
+
+/* ex10: sorteia de 1 ate lados. Quem chama srand e a main, nunca esta funcao. */
+int rolar_dado(int lados) {
+    if (lados < PRIMEIRA_FACE) return INVALIDO;
+    return rand() % lados + PRIMEIRA_FACE;
 }
