@@ -71,5 +71,136 @@ int main() {
     verifica_int(dano_do_turno(guerreiro, goblin, -1), -1, "(-1)dado invalido"); // INVALIDO
     verifica_int(goblin.vida, 30, "a funcao so calcula: vida do defensor nao muda"); // VALIDO
 
+    /* A2ex07 - usar_pocao: o esperado sai da regra (cura = d20 + 10, ate vida_max) */
+    Personagem m1 = criar_heroi('M');          /* vida_max 80, ataque 20, defesa 3, 3 pocoes */
+    m1.vida = 40;
+    verifica_int(usar_pocao(&m1, 5), 1, "(5)mago vida 40: bebeu"); // VALIDO
+    verifica_int(m1.vida, 55, "(55)cura 5+10 = 15"); // VALIDO
+    verifica_int(m1.pocoes, 2, "(2)gastou uma pocao"); // VALIDO
+    verifica_int(m1.vida_max, 80, "(80)vida_max nao muda"); // VALIDO
+    verifica_int(m1.ataque, 20, "(20)ataque nao muda"); // VALIDO
+    verifica_int(m1.defesa, 3, "(3)defesa nao muda"); // VALIDO
+
+    Personagem m2 = criar_heroi('M');
+    m2.vida = 75;
+    verifica_int(usar_pocao(&m2, 20), 1, "(20)perto da maxima: bebeu"); // BORDA
+    verifica_int(m2.vida, 80, "(80)cura nao passa da vida_max"); // BORDA
+
+    Personagem m3 = criar_heroi('M');
+    m3.vida = 40;
+    verifica_int(usar_pocao(&m3, 1), 1, "(1)menor cura: bebeu"); // BORDA
+    verifica_int(m3.vida, 51, "(51)cura minima 1+10 = 11"); // BORDA
+
+    Personagem m4 = criar_heroi('M');
+    m4.vida = 40;
+    usar_pocao(&m4, 20);
+    verifica_int(m4.vida, 70, "(70)cura maxima 20+10 = 30"); // BORDA
+
+    Personagem m5 = criar_heroi('M');
+    m5.vida = 60;
+    usar_pocao(&m5, 10);
+    verifica_int(m5.vida, 80, "(80)cura que chega exatamente na maxima"); // BORDA
+
+    Personagem m6 = criar_heroi('M');          /* vida cheia */
+    verifica_int(usar_pocao(&m6, 5), 1, "(5)vida cheia: ainda bebe"); // BORDA
+    verifica_int(m6.vida, 80, "(80)vida cheia continua 80"); // BORDA
+    verifica_int(m6.pocoes, 2, "(2)vida cheia gasta a pocao"); // BORDA
+
+    Personagem m7 = criar_heroi('M');          /* ultima pocao */
+    m7.vida = 40;
+    m7.pocoes = 1;
+    verifica_int(usar_pocao(&m7, 5), 1, "(5)ultima pocao: bebeu"); // BORDA
+    verifica_int(m7.pocoes, 0, "(0)acabaram as pocoes"); // BORDA
+    verifica_int(usar_pocao(&m7, 5), 0, "(5)sem pocao: devolve 0"); // INVALIDO
+    verifica_int(m7.vida, 55, "(55)sem pocao: vida nao muda"); // INVALIDO
+    verifica_int(m7.pocoes, 0, "(0)sem pocao: continua 0"); // INVALIDO
+
+    Personagem m8 = criar_heroi('M');          /* caido */
+    m8.vida = 0;
+    verifica_int(usar_pocao(&m8, 5), -1, "(5)caido: -1"); // INVALIDO
+    verifica_int(m8.vida, 0, "(0)caido: vida nao muda"); // INVALIDO
+    verifica_int(m8.pocoes, 3, "(3)caido: pocoes nao mudam"); // INVALIDO
+
+    Personagem m9 = criar_heroi('M');          /* dado invalido */
+    m9.vida = 40;
+    verifica_int(usar_pocao(&m9, 0), -1, "(0)dado invalido"); // INVALIDO
+    verifica_int(usar_pocao(&m9, 21), -1, "(21)dado invalido"); // INVALIDO
+    verifica_int(usar_pocao(&m9, -3), -1, "(-3)dado negativo"); // INVALIDO
+    verifica_int(m9.vida, 40, "(40)dado invalido: vida nao muda"); // INVALIDO
+    verifica_int(m9.pocoes, 3, "(3)dado invalido: pocoes nao mudam"); // INVALIDO
+
+    Personagem m10 = criar_heroi('M');         /* caido e sem pocao: o invalido vence */
+    m10.vida = 0;
+    m10.pocoes = 0;
+    verifica_int(usar_pocao(&m10, 5), -1, "(5)caido e sem pocao: -1"); // INVALIDO
+
+    /* A2ex08 - rodada: o heroi age primeiro; o inimigo so ataca se continuar de pe */
+    Personagem g1 = criar_heroi('G'); Personagem b1 = criar_inimigo(1);
+    verifica_int(rodada(&g1, &b1, 'A', 15, 15), 2, "(A,15,15)os dois seguem de pe: 2"); // VALIDO
+    verifica_int(b1.vida, 17, "(17)goblin 30 - 13"); // VALIDO
+    verifica_int(g1.vida, 119, "(119)guerreiro 120 - 1"); // VALIDO
+
+    Personagem g2 = criar_heroi('G'); Personagem b2 = criar_inimigo(1); b2.vida = 10;
+    verifica_int(rodada(&g2, &b2, 'A', 15, 20), 1, "(A,15,20)goblin cai: 1"); // BORDA
+    verifica_int(b2.vida, 0, "(0)goblin caido: vida 0"); // BORDA
+    verifica_int(g2.vida, 120, "(120)goblin caido nao ataca"); // BORDA
+
+    Personagem g3 = criar_heroi('G'); Personagem b3 = criar_inimigo(1);
+    verifica_int(rodada(&g3, &b3, 'A', 5, 15), 2, "(A,5,15)heroi erra: 2"); // VALIDO
+    verifica_int(b3.vida, 30, "(30)heroi errou: goblin intacto"); // VALIDO
+    verifica_int(g3.vida, 119, "(119)heroi errou: goblin acerta 1"); // VALIDO
+
+    Personagem g4 = criar_heroi('G'); Personagem b4 = criar_inimigo(1);
+    rodada(&g4, &b4, 'A', 15, 5);
+    verifica_int(g4.vida, 120, "(120)inimigo errou: heroi intacto"); // VALIDO
+
+    Personagem g5 = criar_heroi('G'); Personagem b5 = criar_inimigo(1);
+    rodada(&g5, &b5, 'A', 15, 20);
+    verifica_int(g5.vida, 118, "(118)inimigo critico: 2 * 1"); // BORDA
+
+    Personagem g6 = criar_heroi('G'); g6.vida = 1; Personagem b6 = criar_inimigo(1);
+    verifica_int(rodada(&g6, &b6, 'A', 15, 15), 0, "(A,15,15)heroi cai: 0"); // BORDA
+    verifica_int(g6.vida, 0, "(0)heroi caido: vida 0"); // BORDA
+    verifica_int(b6.vida, 17, "(17)inimigo apanhou antes de atacar"); // BORDA
+
+    Personagem mg = criar_heroi('M'); mg.vida = 40; Personagem b7 = criar_inimigo(1);
+    verifica_int(rodada(&mg, &b7, 'P', 5, 15), 2, "(P,5,15)bebe pocao: 2"); // VALIDO
+    verifica_int(mg.vida, 52, "(52)40 + 15 de cura - 3 do goblin"); // VALIDO
+    verifica_int(mg.pocoes, 2, "(2)pocoes 3 -> 2"); // VALIDO
+    verifica_int(b7.vida, 30, "(30)pocao: inimigo nao apanha"); // VALIDO
+
+    Personagem ms = criar_heroi('M'); ms.vida = 40; ms.pocoes = 0; Personagem b8 = criar_inimigo(1);
+    verifica_int(rodada(&ms, &b8, 'P', 5, 15), 2, "(P,5,15)sem pocao: perde a vez, 2"); // BORDA
+    verifica_int(ms.vida, 37, "(37)sem pocao: nao cura, leva 3"); // BORDA
+    verifica_int(ms.pocoes, 0, "(0)sem pocao: continua 0"); // BORDA
+
+    Personagem g7 = criar_heroi('G'); Personagem b9 = criar_inimigo(1);
+    verifica_int(rodada(&g7, &b9, 'X', 15, 15), -1, "(X)acao invalida: -1"); // INVALIDO
+    verifica_int(rodada(&g7, &b9, 'a', 15, 15), -1, "(a)acao minuscula: -1"); // INVALIDO
+    verifica_int(g7.vida, 120, "(120)acao invalida: heroi nao muda"); // INVALIDO
+    verifica_int(b9.vida, 30, "(30)acao invalida: inimigo nao muda"); // INVALIDO
+    verifica_int(g7.pocoes, 2, "(2)acao invalida: pocoes nao mudam"); // INVALIDO
+    verifica_int(rodada(&g7, &b9, 'A', 0, 15), -1, "(A,0,15)dado do heroi invalido: -1"); // INVALIDO
+    verifica_int(rodada(&g7, &b9, 'A', 15, 21), -1, "(A,15,21)dado do inimigo invalido: -1"); // INVALIDO
+    verifica_int(b9.vida, 30, "(30)dado invalido: nada muda"); // INVALIDO
+    verifica_int(g7.vida, 120, "(120)dado invalido: heroi nao muda"); // INVALIDO
+
+    /* luta inteira com dados fixos, ate alguem cair */
+    Personagem gl = criar_heroi('G'); Personagem bl = criar_inimigo(1);
+    int res = 2, rodadas = 0;
+    while (res == 2 && rodadas < 100) { res = rodada(&gl, &bl, 'A', 15, 15); rodadas++; }
+    verifica_int(res, 1, "luta 1: heroi venceu"); // VALIDO
+    verifica_int(rodadas, 3, "luta 1: 30 de vida / 13 por golpe = 3 rodadas"); // VALIDO
+    verifica_int(bl.vida, 0, "luta 1: goblin com 0"); // VALIDO
+    verifica_int(gl.vida, 118, "luta 1: heroi levou 1 em 2 rodadas"); // VALIDO
+
+    Personagem mgl = criar_heroi('M'); Personagem dl = criar_inimigo(10);
+    res = 2; rodadas = 0;
+    while (res == 2 && rodadas < 100) { res = rodada(&mgl, &dl, 'A', 15, 15); rodadas++; }
+    verifica_int(res, 0, "luta 2: mago caiu"); // VALIDO
+    verifica_int(rodadas, 4, "luta 2: 80 de vida / 21 por golpe = 4 rodadas"); // VALIDO
+    verifica_int(mgl.vida, 0, "luta 2: mago com 0"); // VALIDO
+    verifica_int(dl.vida, 80, "luta 2: dragao 120 - 4 * 10 = 80"); // VALIDO
+
     return resumo();
 }
