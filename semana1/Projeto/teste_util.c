@@ -99,6 +99,10 @@ int main(void) {
     verifica_int(buscar_titulo(b, 3, "", achados), -1, "busca vazia");
     verifica_int(buscar_titulo(b, 0, "Du", achados), 0, "busca em biblioteca vazia");
 
+    /* media_notas */
+    verifica_float(media_notas(b, 0), 0.0f, "media sem livros");
+    verifica_float(media_notas(b, 3), 8.0f, "media de 9, 8 e 7");
+
     /* salvar e carregar: ida e volta com arquivo so do teste */
     Livro orig[2];
     orig[0] = novo_livro("Dom Casmurro", 9.5f, "Final marcante, adorei");

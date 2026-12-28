@@ -176,3 +176,14 @@ int remover_livro(Livro livros[], int *qtd, int pos) {
     (*qtd)--;
     return 0;
 }
+
+float media_notas(Livro livros[], int qtd) {
+    float soma = 0;
+    if (qtd <= 0) {
+        return 0;
+    }
+    for (int i = 0; i < qtd; i++) {
+        soma += livros[i].nota;
+    }
+    return soma / qtd;
+}

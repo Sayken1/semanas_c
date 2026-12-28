@@ -74,6 +74,7 @@ static void listar(Livro livros[], int qtd) {
     for (int i = 0; i < qtd; i++) {
         mostrar_livro(i + 1, livros[i]);
     }
+    printf("Media das notas: %.1f (%d livros)\n", media_notas(livros, qtd), qtd);
 }
 
 static void buscar(Livro livros[], int qtd) {

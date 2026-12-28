@@ -33,4 +33,7 @@ int buscar_titulo(Livro livros[], int qtd, const char *trecho, int achados[]); /
 /* --- remocao (R9) --- */
 int remover_livro(Livro livros[], int *qtd, int pos); /* pos 0-based; 0 ok, -1 invalida */
 
+/* --- extra: media --- */
+float media_notas(Livro livros[], int qtd); /* 0 se nao ha livros */
+
 #endif
