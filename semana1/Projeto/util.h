@@ -12,4 +12,7 @@ typedef struct {
     char resenha[TAM_RESENHA]; /* o que o leitor achou */
 } Livro;
 
+/* --- vetor dinamico de livros (R2) --- */
+int adicionar_livro(Livro **livros, int *qtd, int *cap, Livro novo); /* 0 ok, -1 sem memoria */
+
 #endif
