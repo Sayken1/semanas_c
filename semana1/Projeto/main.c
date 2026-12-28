@@ -20,6 +20,22 @@ static int ler_linha(char *buf, int tam) {
     return 1;
 }
 
+/* Limpa a tela do terminal (cls no Windows, clear nos outros). */
+static void limpar_tela(void) {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+/* Espera o Enter para o usuario conseguir ler o resultado antes do menu voltar. */
+static void pausar(void) {
+    char lixo[TAM_LINHA];
+    printf("\nPressione Enter para continuar...");
+    ler_linha(lixo, sizeof(lixo));
+}
+
 static void mostrar_livro(int numero, Livro l) {
     printf("%d. %s - nota %.1f\n", numero, l.titulo, l.nota);
     if (!texto_vazio(l.resenha)) {
@@ -129,16 +145,22 @@ int main(void) {
     int cap = 0;
     int opcao = -1;
     char linha[TAM_LINHA];
+    char aviso[120] = "";
     int lidos = carregar_livros(ARQUIVO, &livros, &qtd, &cap);
 
     if (lidos >= 0) {
-        printf("%d livros carregados de %s\n", lidos, ARQUIVO);
+        snprintf(aviso, sizeof(aviso), "%d livros carregados de %s", lidos, ARQUIVO);
     } else {
-        printf("Nenhum arquivo salvo ainda, comecando com a biblioteca vazia.\n");
+        copiar_texto(aviso, "Nenhum arquivo salvo ainda, comecando com a biblioteca vazia.", sizeof(aviso));
     }
 
     while (opcao != 0) {
-        printf("\n=== Biblioteca de Livros ===\n");
+        limpar_tela();
+        if (aviso[0] != '\0') {
+            printf("%s\n\n", aviso);
+            aviso[0] = '\0';
+        }
+        printf("=== Biblioteca de Livros ===\n");
         printf("1 - Cadastrar\n");
         printf("2 - Listar\n");
         printf("3 - Buscar\n");
@@ -150,6 +172,7 @@ int main(void) {
             opcao = 0; /* fim da entrada: sai */
         } else if (!parse_inteiro(linha, &opcao)) {
             printf("Opcao invalida, tente de novo.\n");
+            pausar();
             opcao = -1;
             continue;
         }
@@ -161,6 +184,9 @@ int main(void) {
             case 4: remover(livros, &qtd); break;
             case 0: break;
             default: printf("Opcao invalida, tente de novo.\n");
+        }
+        if (opcao != 0) {
+            pausar();
         }
     }
 
