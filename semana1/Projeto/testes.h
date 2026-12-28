@@ -14,3 +14,6 @@ void verifica_float(float obtido, float esperado, const char *descricao);
 int resumo(void);
 
 #endif
+
+
+aaaaaaa
