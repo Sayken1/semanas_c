@@ -15,4 +15,12 @@ typedef struct {
 /* --- vetor dinamico de livros (R2) --- */
 int adicionar_livro(Livro **livros, int *qtd, int *cap, Livro novo); /* 0 ok, -1 sem memoria */
 
+/* --- validacao e texto --- */
+int  nota_valida(float nota);                  /* 1 se esta entre 0 e 10, senao 0 */
+void tirar_enter(char *s);                     /* remove \n e \r do fim */
+int  texto_vazio(const char *s);               /* 1 se vazio ou so espacos */
+void copiar_texto(char *dest, const char *src, int tam); /* copia sem estourar dest */
+int  parse_inteiro(const char *s, int *valor); /* 1 se s e um inteiro valido */
+int  parse_nota(const char *s, float *nota);   /* 1 se s e nota valida (aceita virgula) */
+
 #endif

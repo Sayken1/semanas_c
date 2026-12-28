@@ -3,29 +3,109 @@
 #include <string.h>
 #include "util.h"
 
+#define TAM_LINHA 512
+
+/* Le uma linha do teclado. Devolve 0 se acabou a entrada. */
+static int ler_linha(char *buf, int tam) {
+    if (fgets(buf, tam, stdin) == NULL) {
+        return 0;
+    }
+    if (strchr(buf, '\n') == NULL) { /* linha maior que o buffer: descarta o resto */
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF) {
+        }
+    }
+    tirar_enter(buf);
+    return 1;
+}
+
+static void mostrar_livro(int numero, Livro l) {
+    printf("%d. %s - nota %.1f\n", numero, l.titulo, l.nota);
+    if (!texto_vazio(l.resenha)) {
+        printf("   Resenha: %s\n", l.resenha);
+    }
+}
+
+static void cadastrar(Livro **livros, int *qtd, int *cap) {
+    char linha[TAM_LINHA];
+    Livro novo;
+
+    printf("Titulo: ");
+    if (!ler_linha(linha, sizeof(linha))) {
+        return;
+    }
+    if (texto_vazio(linha)) {
+        printf("Titulo vazio, livro nao cadastrado.\n");
+        return;
+    }
+    copiar_texto(novo.titulo, linha, TAM_TITULO);
+
+    while (1) {
+        printf("Nota (0.0 a 10.0): ");
+        if (!ler_linha(linha, sizeof(linha))) {
+            return;
+        }
+        if (parse_nota(linha, &novo.nota)) {
+            break;
+        }
+        printf("Nota invalida, digite um numero de 0.0 a 10.0.\n");
+    }
+
+    printf("O que voce achou do livro: ");
+    if (ler_linha(linha, sizeof(linha))) {
+        copiar_texto(novo.resenha, linha, TAM_RESENHA);
+    } else {
+        novo.resenha[0] = '\0';
+    }
+
+    if (adicionar_livro(livros, qtd, cap, novo) != 0) {
+        printf("Sem memoria para cadastrar.\n");
+        return;
+    }
+    printf("Livro cadastrado! (%d no total)\n", *qtd);
+}
+
+static void listar(Livro livros[], int qtd) {
+    if (qtd == 0) {
+        printf("Nenhum livro cadastrado.\n");
+        return;
+    }
+    for (int i = 0; i < qtd; i++) {
+        mostrar_livro(i + 1, livros[i]);
+    }
+}
+
 int main(void) {
     Livro *livros = NULL;
     int qtd = 0;
     int cap = 0;
+    int opcao = -1;
+    char linha[TAM_LINHA];
 
-    /* 5 livros: passa da capacidade inicial (2), entao o vetor cresce */
-    for (int i = 1; i <= 5; i++) {
-        Livro l;
-        sprintf(l.titulo, "Livro %d", i);
-        l.nota = i * 1.5f;
-        strcpy(l.resenha, "texto de teste");
-        if (adicionar_livro(&livros, &qtd, &cap, l) != 0) {
-            printf("Sem memoria.\n");
-            free(livros);
-            return 1;
+    while (opcao != 0) {
+        printf("\n=== Biblioteca de Livros ===\n");
+        printf("1 - Cadastrar\n");
+        printf("2 - Listar\n");
+        printf("0 - Sair\n");
+        printf("Opcao: ");
+
+        if (!ler_linha(linha, sizeof(linha))) {
+            opcao = 0; /* fim da entrada: sai */
+        } else if (!parse_inteiro(linha, &opcao)) {
+            printf("Opcao invalida, tente de novo.\n");
+            opcao = -1;
+            continue;
+        }
+
+        switch (opcao) {
+            case 1: cadastrar(&livros, &qtd, &cap); break;
+            case 2: listar(livros, qtd); break;
+            case 0: break;
+            default: printf("Opcao invalida, tente de novo.\n");
         }
     }
 
-    for (int i = 0; i < qtd; i++) {
-        printf("%d. %s - nota %.1f\n", i + 1, livros[i].titulo, livros[i].nota);
-    }
-    printf("%d livros, capacidade %d\n", qtd, cap);
-
+    printf("Ate mais!\n");
     free(livros);
     return 0;
 }
