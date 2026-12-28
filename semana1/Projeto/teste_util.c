@@ -76,6 +76,16 @@ int main(void) {
     verifica_str(lista[0].titulo, "Livro 1", "primeiro livro");
     verifica_str(lista[4].titulo, "Livro 5", "ultimo livro");
 
+    /* remover_livro */
+    verifica_int(remover_livro(lista, &qtd, 2), 0, "remover do meio");
+    verifica_int(qtd, 4, "sobraram 4");
+    verifica_str(lista[2].titulo, "Livro 4", "o seguinte subiu");
+    verifica_str(lista[0].titulo, "Livro 1", "o primeiro continua");
+    verifica_int(remover_livro(lista, &qtd, 4), -1, "posicao alem do fim");
+    verifica_int(remover_livro(lista, &qtd, -1), -1, "posicao negativa");
+    verifica_int(remover_livro(lista, &qtd, 0), 0, "remover o primeiro");
+    verifica_str(lista[0].titulo, "Livro 2", "novo primeiro");
+
     /* buscar_titulo */
     Livro b[3];
     int achados[3];

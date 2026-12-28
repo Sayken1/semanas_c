@@ -30,4 +30,7 @@ int carregar_livros(const char *arquivo, Livro **livros, int *qtd, int *cap); /*
 /* --- busca (R8) --- */
 int buscar_titulo(Livro livros[], int qtd, const char *trecho, int achados[]); /* quantos, ou -1 se trecho vazio */
 
+/* --- remocao (R9) --- */
+int remover_livro(Livro livros[], int *qtd, int pos); /* pos 0-based; 0 ok, -1 invalida */
+
 #endif

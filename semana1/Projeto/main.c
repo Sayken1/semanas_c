@@ -107,6 +107,21 @@ static void buscar(Livro livros[], int qtd) {
     free(achados);
 }
 
+static void remover(Livro livros[], int *qtd) {
+    char linha[TAM_LINHA];
+    int numero;
+
+    printf("Numero do livro: ");
+    if (!ler_linha(linha, sizeof(linha))) {
+        return;
+    }
+    if (!parse_inteiro(linha, &numero) || remover_livro(livros, qtd, numero - 1) != 0) {
+        printf("Numero invalido.\n");
+        return;
+    }
+    printf("Livro removido! (%d no total)\n", *qtd);
+}
+
 int main(void) {
     Livro *livros = NULL;
     int qtd = 0;
@@ -126,6 +141,7 @@ int main(void) {
         printf("1 - Cadastrar\n");
         printf("2 - Listar\n");
         printf("3 - Buscar\n");
+        printf("4 - Remover\n");
         printf("0 - Sair\n");
         printf("Opcao: ");
 
@@ -141,6 +157,7 @@ int main(void) {
             case 1: cadastrar(&livros, &qtd, &cap); break;
             case 2: listar(livros, qtd); break;
             case 3: buscar(livros, qtd); break;
+            case 4: remover(livros, &qtd); break;
             case 0: break;
             default: printf("Opcao invalida, tente de novo.\n");
         }

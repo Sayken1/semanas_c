@@ -165,3 +165,14 @@ int buscar_titulo(Livro livros[], int qtd, const char *trecho, int achados[]) {
     }
     return n;
 }
+
+int remover_livro(Livro livros[], int *qtd, int pos) {
+    if (pos < 0 || pos >= *qtd) {
+        return -1;
+    }
+    for (int i = pos; i < *qtd - 1; i++) {
+        livros[i] = livros[i + 1];
+    }
+    (*qtd)--;
+    return 0;
+}
