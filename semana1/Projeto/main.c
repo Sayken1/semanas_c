@@ -3,6 +3,7 @@
 #include <string.h>
 #include "util.h"
 
+#define ARQUIVO "livros.txt"
 #define TAM_LINHA 512
 
 /* Le uma linha do teclado. Devolve 0 se acabou a entrada. */
@@ -81,9 +82,16 @@ int main(void) {
     int cap = 0;
     int opcao = -1;
     char linha[TAM_LINHA];
+    int lidos = carregar_livros(ARQUIVO, &livros, &qtd, &cap);
+
+    if (lidos >= 0) {
+        printf("%d livros carregados de %s\n", lidos, ARQUIVO);
+    } else {
+        printf("Nenhum arquivo salvo ainda, comecando com a biblioteca vazia.\n");
+    }
 
     while (opcao != 0) {
-        printf("\n=== Biblioteca de Livros ===\n");
+        printf("\n==* Biblioteca de Livros *==\n");
         printf("1 - Cadastrar\n");
         printf("2 - Listar\n");
         printf("0 - Sair\n");
@@ -105,7 +113,12 @@ int main(void) {
         }
     }
 
-    printf("Ate mais!\n");
+    if (salvar_livros(ARQUIVO, livros, qtd) < 0) {
+        printf("Erro ao salvar em %s!\n", ARQUIVO);
+    } else {
+        printf("Dados salvos em %s. See ya!\n", ARQUIVO);
+    }
     free(livros);
     return 0;
 }
+

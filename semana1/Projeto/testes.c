@@ -43,3 +43,5 @@ int resumo(void) {
     printf("\n%d testes, %d falhas\n", total, falhas);
     return falhas;
 }
+
+

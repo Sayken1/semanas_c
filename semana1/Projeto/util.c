@@ -92,3 +92,49 @@ int parse_nota(const char *s, float *nota) {
     *nota = v;
     return 1;
 }
+
+/* Formato do arquivo: 3 linhas por livro (titulo, nota, resenha). */
+int salvar_livros(const char *arquivo, Livro livros[], int qtd) {
+    FILE *f = fopen(arquivo, "w");
+    if (f == NULL) {
+        return -1;
+    }
+    for (int i = 0; i < qtd; i++) {
+        fprintf(f, "%s\n%.2f\n%s\n", livros[i].titulo, livros[i].nota, livros[i].resenha);
+    }
+    fclose(f);
+    return qtd;
+}
+
+int carregar_livros(const char *arquivo, Livro **livros, int *qtd, int *cap) {
+    FILE *f = fopen(arquivo, "r");
+    char t[512], n[512], r[512];
+    int carregados = 0;
+
+    if (f == NULL) {
+        return -1;
+    }
+    while (fgets(t, sizeof(t), f) != NULL && fgets(n, sizeof(n), f) != NULL) {
+        Livro l;
+        float nota;
+        if (fgets(r, sizeof(r), f) == NULL) {
+            r[0] = '\0';
+        }
+        tirar_enter(t);
+        tirar_enter(n);
+        tirar_enter(r);
+        if (texto_vazio(t) || !parse_nota(n, &nota)) {
+            continue; /* registro estragado: pula */
+        }
+        copiar_texto(l.titulo, t, TAM_TITULO);
+        l.nota = nota;
+        copiar_texto(l.resenha, r, TAM_RESENHA);
+        if (adicionar_livro(livros, qtd, cap, l) != 0) {
+            fclose(f);
+            return -1;
+        }
+        carregados++;
+    }
+    fclose(f);
+    return carregados;
+}

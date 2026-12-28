@@ -23,4 +23,8 @@ void copiar_texto(char *dest, const char *src, int tam); /* copia sem estourar d
 int  parse_inteiro(const char *s, int *valor); /* 1 se s e um inteiro valido */
 int  parse_nota(const char *s, float *nota);   /* 1 se s e nota valida (aceita virgula) */
 
+/* --- arquivo (R3 e R4) --- */
+int salvar_livros(const char *arquivo, Livro livros[], int qtd);              /* quantos salvou, -1 se nao abriu */
+int carregar_livros(const char *arquivo, Livro **livros, int *qtd, int *cap); /* quantos leu, -1 se nao abriu */
+
 #endif
