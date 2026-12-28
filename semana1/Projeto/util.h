@@ -27,4 +27,7 @@ int  parse_nota(const char *s, float *nota);   /* 1 se s e nota valida (aceita v
 int salvar_livros(const char *arquivo, Livro livros[], int qtd);              /* quantos salvou, -1 se nao abriu */
 int carregar_livros(const char *arquivo, Livro **livros, int *qtd, int *cap); /* quantos leu, -1 se nao abriu */
 
+/* --- busca (R8) --- */
+int buscar_titulo(Livro livros[], int qtd, const char *trecho, int achados[]); /* quantos, ou -1 se trecho vazio */
+
 #endif

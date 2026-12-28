@@ -76,6 +76,43 @@ int main(void) {
     verifica_str(lista[0].titulo, "Livro 1", "primeiro livro");
     verifica_str(lista[4].titulo, "Livro 5", "ultimo livro");
 
+    /* buscar_titulo */
+    Livro b[3];
+    int achados[3];
+    b[0] = novo_livro("Dom Casmurro", 9.0f, "");
+    b[1] = novo_livro("Dune", 8.0f, "");
+    b[2] = novo_livro("Duna Azul", 7.0f, "");
+    verifica_int(buscar_titulo(b, 3, "Du", achados), 2, "busca Du acha 2");
+    verifica_int(achados[0], 1, "primeiro achado e o indice 1");
+    verifica_int(buscar_titulo(b, 3, "DUNE", achados), 1, "busca ignora maiuscula");
+    verifica_int(buscar_titulo(b, 3, "xyz", achados), 0, "busca sem resultado");
+    verifica_int(buscar_titulo(b, 3, "", achados), -1, "busca vazia");
+    verifica_int(buscar_titulo(b, 0, "Du", achados), 0, "busca em biblioteca vazia");
+
+    /* salvar e carregar: ida e volta com arquivo so do teste */
+    Livro orig[2];
+    orig[0] = novo_livro("Dom Casmurro", 9.5f, "Final marcante, adorei");
+    orig[1] = novo_livro("Dune", 8.0f, "");
+    verifica_int(salvar_livros("tmp_teste.txt", orig, 2), 2, "salvou 2");
+    Livro *lido = NULL;
+    int qlido = 0, clido = 0;
+    verifica_int(carregar_livros("tmp_teste.txt", &lido, &qlido, &clido), 2, "carregou 2");
+    verifica_str(lido[0].titulo, "Dom Casmurro", "titulo do primeiro");
+    verifica_float(lido[0].nota, 9.5f, "nota do primeiro");
+    verifica_str(lido[0].resenha, "Final marcante, adorei", "resenha do primeiro");
+    verifica_str(lido[1].titulo, "Dune", "titulo do segundo");
+    verifica_str(lido[1].resenha, "", "resenha vazia continua vazia");
+    free(lido);
+
+    /* arquivo vazio e arquivo que nao existe */
+    salvar_livros("tmp_teste.txt", orig, 0);
+    lido = NULL;
+    qlido = 0;
+    clido = 0;
+    verifica_int(carregar_livros("tmp_teste.txt", &lido, &qlido, &clido), 0, "arquivo vazio carrega 0");
+    remove("tmp_teste.txt");
+    verifica_int(carregar_livros("nao_existe.txt", &lido, &qlido, &clido), -1, "arquivo inexistente");
+
     free(lista);
     return resumo();
 }

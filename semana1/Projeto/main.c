@@ -76,6 +76,37 @@ static void listar(Livro livros[], int qtd) {
     }
 }
 
+static void buscar(Livro livros[], int qtd) {
+    char linha[TAM_LINHA];
+    int *achados;
+    int n;
+
+    printf("Parte do titulo: ");
+    if (!ler_linha(linha, sizeof(linha))) {
+        return;
+    }
+    if (qtd == 0) {
+        printf("Nenhum livro cadastrado.\n");
+        return;
+    }
+    achados = malloc(qtd * sizeof(int));
+    if (achados == NULL) {
+        printf("Sem memoria para buscar.\n");
+        return;
+    }
+    n = buscar_titulo(livros, qtd, linha, achados);
+    if (n < 0) {
+        printf("Digite pelo menos uma letra para buscar.\n");
+    } else if (n == 0) {
+        printf("Nenhum livro encontrado.\n");
+    } else {
+        for (int i = 0; i < n; i++) {
+            mostrar_livro(achados[i] + 1, livros[achados[i]]);
+        }
+    }
+    free(achados);
+}
+
 int main(void) {
     Livro *livros = NULL;
     int qtd = 0;
@@ -91,9 +122,10 @@ int main(void) {
     }
 
     while (opcao != 0) {
-        printf("\n==* Biblioteca de Livros *==\n");
+        printf("\n=== Biblioteca de Livros ===\n");
         printf("1 - Cadastrar\n");
         printf("2 - Listar\n");
+        printf("3 - Buscar\n");
         printf("0 - Sair\n");
         printf("Opcao: ");
 
@@ -108,6 +140,7 @@ int main(void) {
         switch (opcao) {
             case 1: cadastrar(&livros, &qtd, &cap); break;
             case 2: listar(livros, qtd); break;
+            case 3: buscar(livros, qtd); break;
             case 0: break;
             default: printf("Opcao invalida, tente de novo.\n");
         }
@@ -116,9 +149,8 @@ int main(void) {
     if (salvar_livros(ARQUIVO, livros, qtd) < 0) {
         printf("Erro ao salvar em %s!\n", ARQUIVO);
     } else {
-        printf("Dados salvos em %s. See ya!\n", ARQUIVO);
+        printf("Dados salvos em %s. Ate mais!\n", ARQUIVO);
     }
     free(livros);
     return 0;
 }
-

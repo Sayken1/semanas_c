@@ -138,3 +138,30 @@ int carregar_livros(const char *arquivo, Livro **livros, int *qtd, int *cap) {
     fclose(f);
     return carregados;
 }
+
+static void minusculas(char *dest, const char *src, int tam) {
+    int i;
+    for (i = 0; i < tam - 1 && src[i] != '\0'; i++) {
+        dest[i] = (char)tolower((unsigned char)src[i]);
+    }
+    dest[i] = '\0';
+}
+
+int buscar_titulo(Livro livros[], int qtd, const char *trecho, int achados[]) {
+    char busca[512];
+    char titulo[TAM_TITULO];
+    int n = 0;
+
+    if (texto_vazio(trecho)) {
+        return -1;
+    }
+    minusculas(busca, trecho, sizeof(busca));
+    for (int i = 0; i < qtd; i++) {
+        minusculas(titulo, livros[i].titulo, sizeof(titulo));
+        if (strstr(titulo, busca) != NULL) {
+            achados[n] = i;
+            n++;
+        }
+    }
+    return n;
+}
